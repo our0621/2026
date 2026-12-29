@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe5">
+  <title>聊天记忆册</title>
+  <link rel="stylesheet" href="styles.css?v=20261229-3">
+</head>
+<body>
+  <div id="pageLoader" class="page-loader" role="status">正在整理记忆册…</div>
+  <label id="themePicker" class="theme-picker" for="themeSelect">
+    <!-- <span>主题</span>
+    <select id="themeSelect" aria-label="临时主题切换">
+      <option value="rose">奶油玫瑰</option>
+      <option value="apricot">杏桃金</option>
+      <option value="sage">鼠尾草奶油</option>
+      <option value="lavender">薰衣草</option>
+      <option value="ocean">雾蓝海岸</option>
+      <option value="berry">深莓玫瑰</option>
+      <option value="cocoa">暖可可</option>
+      <option value="peony">奶油牡丹</option>
+    </select> -->
+  </label>
+  <header class="topbar" id="topbar">
+    <a class="brand" id="brandName" href="#home">聊天记忆册</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav">目录</button>
+    <nav id="nav" aria-label="页面导航">
+      <a href="#home">概览</a><a href="#timeline">时光轴</a><a href="#insights">重要与常见</a>
+      <a href="#memories">记忆收藏</a><a href="#analysis">相处与成长</a><a href="#closing">结语</a>
+    </nav>
+  </header>
+
+  <main id="app" hidden>
+    <section id="home" class="panel landing">
+      <div class="panel-inner reveal">
+        <p class="eyebrow" id="homeEyebrow">STRUCTURED MEMORY</p>
+        <h1 id="homeTitle">我们的</h1>
+        <div class="stats">
+          <article><strong id="statMessages">—</strong><span>聊天消息</span></article>
+          <article><strong id="statRecords">—</strong><span>记忆片段</span></article>
+        </div>
+        <p id="dateRange" class="date-range"></p>
+        <a class="primary-link" href="#memories">翻看记忆 <span>↓</span></a>
+      </div>
+    </section>
+
+    <section id="timeline" class="panel timeline-panel">
+      <div class="panel-inner reveal">
+        <div class="section-title"><p>01 / TIMELINE</p><h2>时光轴</h2></div>
+        <div class="timeline-actions"><button id="toggleTimeline" type="button">展开完整时光轴</button></div>
+        <div id="timelineList" class="timeline-list"></div>
+      </div>
+    </section>
+    <button id="floatingCollapseTimeline" class="floating-timeline-collapse" type="button" hidden>收起时光轴</button>
+    <div id="insightsFloatingControls" class="insights-floating-controls" hidden>
+      <button id="toggleImportantMiddle" type="button" aria-expanded="false">展开</button>
+      <button id="toggleFrequencyMiddle" type="button" aria-expanded="false">展开</button>
+    </div>
+
+    <section id="insights" class="panel insights-panel">
+      <div class="panel-inner reveal">
+        <div class="section-title"><p>02 / INSIGHTS</p><h2>重要与常见</h2></div>
+        <div class="insight-columns">
+          <article id="importantGroup" class="insight-group">
+            <header><span>值得记住</span><h3>重要事项</h3></header>
+            <div id="importantList" class="important-list"></div>
+          </article>
+          <article id="frequencyGroup" class="insight-group">
+            <header><span>日常的回声</span><h3>我们常聊到</h3></header>
+            <div id="frequencyList" class="frequency-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" class="panel memories-panel">
+      <div class="panel-inner wide reveal">
+        <div class="section-title"><p>03 / MEMORIES</p><h2>记忆收藏</h2></div>
+        <div class="filters">
+          <input id="memorySearch" type="search" placeholder="搜索标题、摘要或人物">
+          <div id="categoryFilters" class="filter-row category-filters" aria-label="类别筛选"></div>
+          <div id="importanceFilters" class="filter-row" aria-label="重要程度筛选"></div>
+        </div>
+        <div class="memory-toolbar">
+          <span id="memoryCount">0 条记录</span>
+          <label>每页
+            <select id="pageSize"><option>12</option><option>24</option><option>48</option></select>
+          </label>
+        </div>
+        <div id="memoryList" class="memory-list"></div>
+        <div id="emptyState" class="empty-state" hidden>没有找到匹配的记忆。请调整筛选或搜索条件。</div>
+        <div class="pagination">
+          <div class="page-navigation">
+            <button id="prevPage" type="button">上一页</button><span id="pageStatus" class="page-status">1 / 1</span><button id="nextPage" type="button">下一页</button>
+          </div>
+          <div class="page-jump-controls">
+            <label class="page-jump">跳至<input id="pageJumpInput" type="number" min="1" value="1" aria-label="跳转到页码">页</label>
+            <button id="pageJumpButton" type="button">跳转</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="panel analysis-panel">
+      <div class="panel-inner reveal">
+        <div class="section-title"><p>04 / PERIOD REVIEW</p><h2>相处与成长</h2></div>
+        <div class="analysis-columns">
+          <article><h3>挑战与不确定</h3><div id="challenges" class="scroll-area"></div></article>
+          <article><h3>建议与方向</h3><div id="suggestions" class="scroll-area"></div></article>
+          <article><h3>变化与成长</h3><div id="changes" class="scroll-area"></div></article>
+          <article><h3>默契与美好</h3><div id="resources" class="scroll-area"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="closing" class="panel closing">
+      <div class="panel-inner reveal">
+        <p class="eyebrow">THE MEMORY KEEPS GOING</p>
+        <h2>谢谢这一段<br>被认真记录。</h2>
+        <div class="closing-actions">
+          <a href="#home">回到首页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="errorState" class="error-state" hidden>
+    <h1>记忆册暂时无法打开</h1><p id="errorMessage">数据加载失败。</p>
+    <button id="retryLoad" type="button">重新加载</button>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
